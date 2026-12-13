@@ -1,0 +1,7 @@
+{
+  "brand":"Riverlight demo venue",
+  "networks":[{"name":"arrivals","front_man":"venue_guide","hocon":"./arrivals.network.json","description":"Find the correct lane for a fictional event."}],
+  "allowed_peers":[],
+  "peer_policy":{"mode":"closed"},
+  "linking":{"protocol":"nsdeploy-link/v1","exports":[{"network":"arrivals","front_man":"venue_guide","url":"arrivals"}],"imports":[]}
+}

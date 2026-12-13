@@ -1,0 +1,1 @@
+import{ledger,view}from'./ledger.mjs';export function registerActions(actions){actions.register({name:'read_counts',description:'Read current fictional group totals and whether a transfer awaits consent. No ticket, identity or contact data.',effect:'read',inputSchema:{type:'object',properties:{},additionalProperties:false},execute:()=>view(ledger)})}

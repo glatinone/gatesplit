@@ -1,0 +1,8 @@
+{
+  "metadata":{"description":"Fictional venue instructions. No live admissions.","lanes":{"pending":"Review at desk 02 before changing ownership.","solo":"Use East gate with the separate friend pass.","group":"Keep unused passes with the group buyer."}},
+  "max_steps":3,
+  "tools":[
+    {"name":"venue_guide","function":{"description":"Find guidance for arrivals.","parameters":{"type":"object","properties":{"request":{"type":"string"}},"required":["request"]}},"instructions":"Delegate to lane_reader. Read only.","tools":["lane_reader"]},
+    {"name":"lane_reader","function":{"description":"Read the fictional venue lane guide.","parameters":{"type":"object","properties":{"request":{"type":"string"}},"required":["request"]}},"instructions":"Describe only the fictional venue lanes.","tools":[]}
+  ]
+}

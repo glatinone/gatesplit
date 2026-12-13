@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "gatesplit",
+      "front_man": "gate_guide",
+      "aliases": [
+        "gatesplit",
+        "gate_guide"
+      ],
+      "url": "gatesplit"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

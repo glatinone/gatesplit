@@ -1,0 +1,27 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test ledger and agent graph
+        run: |
+          node --test test.mjs tests/read.test.mjs
+          node tools/opening/build_network.mjs dist/gatesplit.hocon --manifest dist/agent-manifest.json --check
+          node tools/pinned/scripts/build_network.mjs dist/gatesplit.hocon --manifest dist/agent-manifest.json --check
+      - name: Exercise the demo in Chromium
+        run: |
+          python -m pip install -r requirements-browser.txt
+          python -m playwright install --with-deps chromium
+          python tests/browser.py
+          python tests/engine_check.py

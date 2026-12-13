@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "gatesplit"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

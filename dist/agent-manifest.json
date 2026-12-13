@@ -1,0 +1,72 @@
+{
+  "brand": "GateSplit",
+  "networks": [
+    {
+      "name": "gatesplit",
+      "front_man": "gate_guide",
+      "hocon": "./gatesplit.network.json",
+      "description": "Explain the five-pass group ledger, balance and transfer consent.",
+      "tags": [
+        "admissions",
+        "accessibility"
+      ],
+      "sample_queries": [
+        "How many passes remain with the buyer?",
+        "What does a transfer share?",
+        "Do the balances add up?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This prototype contacts no partner networks by default."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "gatesplit",
+    "front_man": "gate_guide",
+    "available": false,
+    "reason": "Static browser app; no public service endpoint."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "gatesplit",
+        "front_man": "gate_guide",
+        "aliases": [
+          "gatesplit",
+          "gate_guide"
+        ],
+        "url": "gatesplit"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_counts"
+    ]
+  }
+}
